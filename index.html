@@ -1,1 +1,107 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/tag-favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Kurtis Grant's Web Development Portfolio"/><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Raleway:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet"><link rel="manifest" href="/manifest.json"/><title>Kurtis Grant</title><script defer="defer" src="/static/js/main.2fde5d66.js"></script><link href="/static/css/main.b02461f3.css" rel="stylesheet"></head><body data-theme="light"><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kurtis Grant works across software and digital design and offers commercial licenses for 3D prints of his designs.">
+<title>Kurtis Grant</title>
+<style>
+  :root { color-scheme: light; --paper: #f8f7f3; --ink: #191a18; --blue: #234cff; --line: #cecec7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Helvetica Neue", Arial, sans-serif; }
+  .card { max-width: 1536px; margin: auto; padding: clamp(24px, 6vw, 90px); min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+  .mark { font-size: 1.15rem; font-weight: 800; letter-spacing: -.09em; }
+  a { color: inherit; text-underline-offset: .26em; }
+  a:hover { color: var(--blue); }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
+  main { display: grid; align-items: center; position: relative; min-height: 440px; padding-block: 44px; isolation: isolate; }
+  canvas { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 65%; height: 100%; pointer-events: none; }
+  h1 { margin: 0; font-size: clamp(5rem, 13vw, 12.5rem); font-weight: 700; letter-spacing: -.094em; line-height: .79; }
+  h1 span { display: block; }
+  .intro { margin: 28px 0 0; font-size: clamp(1rem, 1.7vw, 1.3rem); letter-spacing: -.02em; }
+  footer { display: flex; gap: 20px; flex-wrap: wrap; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 22px; }
+  footer h2 { font-size: 1rem; margin: 0 0 6px; letter-spacing: -.02em; }
+  footer p { font-size: 1rem; margin: 0; color: #50514c; line-height: 1.4; }
+  footer a { display: inline-block; border: 1px solid var(--ink); border-radius: 100px; padding: 11px 17px; text-decoration: none; }
+  footer a:hover { border-color: var(--blue); }
+  @media (max-width: 680px) {
+    main { align-items: start; min-height: 0; padding-block: 34px 0; }
+    h1 { font-size: clamp(4.7rem, 17vw, 7.5rem); }
+    .intro { margin-top: 19px; }
+    canvas { position: relative; inset: auto; width: 100%; height: clamp(210px, 55vw, 320px); }
+    footer { padding-top: 16px; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <header><span class="mark" aria-hidden="true">KG.</span><a href="mailto:blurb.oboes33@icloud.com">Contact</a></header>
+  <main>
+    <div>
+      <h1><span>Kurtis</span> <span>Grant</span></h1>
+      <p class="intro">Software and digital design</p>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+  </main>
+  <footer>
+    <div>
+      <h2>Commercial 3D print licensing</h2>
+      <p>Licenses to sell physical prints of my designs.</p>
+    </div>
+    <a href="mailto:blurb.oboes33@icloud.com?subject=Commercial%203D%20print%20licensing">Licensing inquiries</a>
+  </footer>
+</div>
+<script>
+  const canvas = document.querySelector('canvas');
+  const context = canvas.getContext('2d');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  let width = 0;
+  let height = 0;
+
+  function draw(phase) {
+    context.clearRect(0, 0, width, height);
+    const radius = Math.min(width * .37, height * .35);
+    context.lineWidth = 1.15;
+    for (let layer = 0; layer < 27; layer++) {
+      const offset = layer / 26;
+      context.beginPath();
+      for (let step = 0; step <= 200; step++) {
+        const angle = step / 200 * Math.PI * 2;
+        const wave = 1 + .23 * Math.cos(angle * 3 + offset * 3 + phase);
+        const x = width * .51 + radius * (.52 + offset * .48) * (Math.cos(angle) * wave + .22 * Math.sin(angle - phase));
+        const y = height * .49 + radius * (.52 + offset * .48) * (.78 * Math.sin(angle) * wave + .19 * Math.cos(angle * 2 + phase));
+        if (step === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      }
+      context.closePath();
+      context.strokeStyle = 'rgba(35,76,255,' + (.36 + offset * .56) + ')';
+      context.stroke();
+    }
+  }
+
+  function animate(time) {
+    draw(time / 5600);
+    frame = requestAnimationFrame(animate);
+  }
+
+  function resize() {
+    ({ width, height } = canvas.getBoundingClientRect());
+    const density = Math.min(devicePixelRatio, 2);
+    canvas.width = Math.round(width * density);
+    canvas.height = Math.round(height * density);
+    context.setTransform(density, 0, 0, density, 0, 0);
+    cancelAnimationFrame(frame);
+    if (motion.matches) draw(.65);
+    else frame = requestAnimationFrame(animate);
+  }
+
+  if (context) {
+    new ResizeObserver(resize).observe(canvas);
+    motion.addEventListener('change', resize);
+    resize();
+  }
+</script>
+</body>
+</html>
